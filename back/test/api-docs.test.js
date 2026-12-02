@@ -34,4 +34,18 @@ test("Swagger UI and the OpenAPI document are served by the API", async (t) => {
   assert.ok(spec.paths["/auth/login"].post);
   assert.ok(spec.paths["/admin/system/cleanup"].post.security);
   assert.equal(spec.components.securitySchemes.accessToken.in, "cookie");
+
+  const sameOriginResponse = await fetch(`${baseUrl}/api/auth/logout`, {
+    method: "POST",
+    headers: { Origin: baseUrl },
+  });
+  assert.equal(sameOriginResponse.status, 200);
+  await sameOriginResponse.body.cancel();
+
+  const foreignOriginResponse = await fetch(`${baseUrl}/api/auth/logout`, {
+    method: "POST",
+    headers: { Origin: "https://untrusted.example" },
+  });
+  assert.equal(foreignOriginResponse.status, 403);
+  await foreignOriginResponse.body.cancel();
 });

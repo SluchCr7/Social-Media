@@ -478,7 +478,11 @@ test('CSRF checks reject unapproved origins and allow the configured frontend or
 
   const unapprovedOrigin = invoke({
     method: 'POST',
-    headers: { origin: 'https://untrusted.example.test' },
+    headers: { origin: 'https://untrusted.example.test', host: 'api.example.test' },
+    protocol: 'https',
+    get(name) {
+      return this.headers[name.toLowerCase()];
+    },
     cookies: {},
   });
   assert.equal(unapprovedOrigin.responseStatus, 403);

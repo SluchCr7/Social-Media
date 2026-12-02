@@ -20,6 +20,11 @@ const createCsrfProtection = (allowedOrigins) => (req, res, next) => {
   try {
     const requestOrigin = new URL(origin).origin;
     if (!allowedOrigins.includes(requestOrigin)) {
+      // Production serves HTTPS even when TLS terminates before Express.
+      const apiProtocol = process.env.NODE_ENV === 'production' ? 'https:' : `${req.protocol}:`;
+      const apiOrigin = new URL(`${apiProtocol}//${req.get('host')}`).origin;
+      if (requestOrigin === apiOrigin) return next();
+
       return res.status(403).json({
         message: 'CSRF protection: request origin not authorized',
         code: 'CSRF_ORIGIN_NOT_ALLOWED',
