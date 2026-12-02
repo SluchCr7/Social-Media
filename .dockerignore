@@ -1,0 +1,12 @@
+.git
+.gitignore
+.env
+.env.*
+.env.*
+node_modules
+**/node_modules
+front/.next
+front/out
+back/images
+coverage
+npm-debug.log*

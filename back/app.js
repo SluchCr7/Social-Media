@@ -9,10 +9,12 @@ const compression = require("compression");
 const morgan = require("morgan");
 const cookieParser = require("cookie-parser");
 const path = require("path");
+const swaggerUi = require("swagger-ui-express");
 
 const xssProtection = require("./Middelwares/xssProtection");
 const createCsrfProtection = require("./Middelwares/csrfProtection");
 const { notfound, errorhandler } = require("./Middelwares/errorHandler");
+const openapiSpec = require("./docs/openapi");
 
 const { app } = require("./Config/socket");
 
@@ -80,6 +82,11 @@ app.use(createCsrfProtection(allowedOrigins));
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "index.html"));
 });
+
+app.get("/api-docs.json", (req, res) => {
+    res.json(openapiSpec);
+});
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(openapiSpec));
 
 // Routes
 app.use("/api", require("./routes"));

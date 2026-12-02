@@ -1,0 +1,12 @@
+# Environment and credentials
+.env
+.env.*
+!.env.example
+
+# Dependencies and generated output
+node_modules/
+front/.next/
+front/out/
+back/images/
+coverage/
+npm-debug.log*

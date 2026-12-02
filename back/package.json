@@ -7,7 +7,7 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "test": "node --test test/auth-service.test.js test/cloudinary-config.test.js test/post-share.test.js test/user-profile-service.test.js",
+    "test": "node --test test/auth-service.test.js test/cloudinary-config.test.js test/post-share.test.js test/user-profile-service.test.js test/api-docs.test.js",
     "start": "nodemon index.js"
   },
   "dependencies": {
@@ -16,6 +16,7 @@
     "cloudinary": "^2.6.0",
     "compression": "^1.8.1",
     "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
     "datauri": "^4.1.0",
     "dotenv": "^16.5.0",
     "express": "^5.1.0",
@@ -36,6 +37,7 @@
     "socket.io": "^4.8.1",
     "speakeasy": "^2.0.0",
     "streamifier": "^0.1.1",
+    "swagger-ui-express": "^5.0.1",
     "threadsv2": "file:..",
     "xss": "^1.0.15",
     "xss-clean": "^0.1.4"
